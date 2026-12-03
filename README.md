@@ -7,6 +7,8 @@ The wire specification is `docs/WIRE.md` in that repository (v2, frozen). Where
 this crate and `docs/WIRE.md` disagree, `docs/WIRE.md` wins and this crate has
 the bug.
 
+**Needs:** Rust. No network, no storage, no money; it parses and builds contacts events, using the nostr crate for crypto.
+
 There is no relay I/O and no storage here. The crate takes strings and events
 in and gives parsed values out.
 

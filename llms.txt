@@ -2,6 +2,8 @@
 
 > Rust consumer-side wire library for Signet Contacts v2 pairing, acknowledgements, encrypted vault envelopes and projections.
 
+Needs: Rust. No network, no storage, no money; it parses and builds contacts events, using the nostr crate for crypto.
+
 ## Documentation
 
 - [Rust integration](https://github.com/forgesworn/signet-contacts-rs/blob/main/README.md): Cargo naming, supported operations and conformance checks.
