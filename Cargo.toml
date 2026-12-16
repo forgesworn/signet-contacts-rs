@@ -12,7 +12,7 @@ repository = "https://github.com/forgesworn/signet-contacts-rs"
 aes-gcm = "0.11"
 base64 = "0.22"
 hex = "0.4"
-nostr = { version = "=0.44.8", features = ["nip44"] }
+nostr = { version = "=0.45.11", features = ["nip44", "os-rng"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"

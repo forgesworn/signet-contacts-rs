@@ -2,7 +2,8 @@
 //! fbb13cd). Every vector case is asserted; refusal cases fail loudly with the
 //! vector's own `reason`.
 
-use nostr::{EventBuilder, Keys, Kind, SecretKey, Tag};
+use nostr::prelude::{EventBuilder, Keys, Kind, SecretKey, Tag};
+use nostr::prelude::FinalizeEvent;
 use serde_json::{json, Value};
 
 use super::constants::Capability::{self, *};
@@ -146,12 +147,12 @@ fn ack_field_rules() {
     assert!(parse(ack_json(|o| { o.insert("v".into(), json!(2.0)); })).is_some());
 }
 
-fn ack_event(kind: u16, plaintext: &str, to: &Keys) -> nostr::Event {
+fn ack_event(kind: u16, plaintext: &str, to: &Keys) -> nostr::prelude::Event {
     let ephemeral = Keys::generate();
     let ct = nostr::nips::nip44::encrypt(ephemeral.secret_key(), &to.public_key(), plaintext, nostr::nips::nip44::Version::V2).unwrap();
     EventBuilder::new(Kind::Custom(kind), ct)
         .tags([Tag::public_key(to.public_key())])
-        .sign_with_keys(&ephemeral)
+        .finalize(&ephemeral)
         .unwrap()
 }
 

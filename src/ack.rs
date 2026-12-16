@@ -3,7 +3,7 @@
 //! in `src/client.ts` (requested-capability ceiling, self-rail refusal,
 //! envelope-size bound, carrier freshness).
 
-use nostr::{Event, Keys, Kind};
+use nostr::prelude::{Event, Keys, Kind};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

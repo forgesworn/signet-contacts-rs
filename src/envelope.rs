@@ -12,7 +12,7 @@ use base64::alphabet::STANDARD;
 use base64::engine::general_purpose::{GeneralPurpose, GeneralPurposeConfig};
 use base64::engine::DecodePaddingMode;
 use base64::Engine;
-use nostr::{PublicKey, SecretKey};
+use nostr::prelude::{PublicKey, SecretKey};
 use serde_json::Value;
 
 use super::constants::MAX_ENVELOPE_CHARS;
